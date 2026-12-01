@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LiveCal التقويم الحي الذكي للزراعة في سلطنة عمان">
+<title>LiveCal | التقويم الحي الذكي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7ef;
+  color: #31583c;
+}
+
+.website {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+header {
+  text-align: center;
+  background: #dcebd8;
+  padding: 35px 15px;
+  border-radius: 25px;
+}
+
+header h1 {
+  font-size: 44px;
+  margin: 0;
+  color: #315c3b;
+  direction: ltr;
+}
+
+header p {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+header span {
+  color: #63836a;
+}
+
+main {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.months button {
+  background: white;
+  border: 1px solid #c8d9c5;
+  border-radius: 14px;
+  padding: 18px 5px;
+  color: #31583c;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.months button:hover,
+.months button.active {
+  background: #477b50;
+  color: white;
+}
+
+#details {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 150px;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.plant-card {
+  background: #f7faf5;
+  border: 1px solid #dce8d8;
+  border-radius: 18px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.plant-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 13px;
+  background: #e5eee2;
+}
+
+.plant-card h3 {
+  color: #315c3b;
+  margin-bottom: 5px;
+}
+
+.image-status {
+  font-size: 12px;
+  color: #718675;
+}
+
+.advice {
+  background: #e8f1e5;
+  padding: 18px;
+  border-radius: 16px;
+  margin-top: 20px;
+  text-align: right;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #718675;
+}
+
+@media (max-width: 400px) {
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="website">
+
+<header>
+  <h1>🌿 LiveCal</h1>
+  <p>التقويم الحيّ الذكي</p>
+  <span>ازرع اليوم... واحصد غدًا</span>
+</header>
+
+<main>
+  <h2>تقويم الزراعة في سلطنة عُمان</h2>
+  <p>اختاري الشهر لاكتشاف النباتات المناسبة للزراعة</p>
+
+  <div id="months" class="months"></div>
+
+  <section id="details">
+    <h3>🌱 مرحبًا بك في LiveCal</h3>
+    <p>اختاري أحد الأشهر للتعرف على النباتات المناسبة للزراعة.</p>
+  </section>
+</main>
+
+<footer>
+  <strong>LiveCal © 2026</strong>
+  <p>نحو زراعة أكثر استدامة 🌱</p>
+</footer>
+
+</div>
+
+<script>
+const plantingData = {
+
+"يناير": {
+plants: [
+["الطماطم","Tomato"],
+["الفجل","Radish"],
+["الكزبرة","Coriander"],
+["الخس","Lettuce"]
+],
+advice:"شهر مناسب لعدد من المحاصيل الشتوية في عُمان.",
+care:"حافظي على رطوبة التربة والري المنتظم."
+},
+
+"فبراير": {
+plants: [
+["الخيار","Cucumber"],
+["الفاصوليا","Common bean"],
+["الكوسا","Zucchini"],
+["الجرجير","Arugula"]
+],
+advice:"يمكن مواصلة زراعة بعض المحاصيل الشتوية.",
+care:"وفري ضوء الشمس وتجنبي الإفراط في الري."
+},
+
+"مارس": {
+plants: [
+["البامية","Okra"],
+["الملوخية","Jute mallow"],
+["الريحان","Sweet basil"]
+],
+advice:"ابدئي بالاستعداد للمحاصيل التي تتحمل الحرارة.",
+care:"راقبي حرارة التربة ورطوبتها."
+},
+
+"أبريل": {
+plants: [
+["الريحان","Sweet basil"],
+["الملوخية","Jute mallow"],
+["البامية","Okra"]
+],
+advice:"اختاري مكانًا مناسبًا للزراعة.",
+care:"اسقي النباتات في الأوقات الأقل حرارة."
+},
+
+"مايو": {
+plants: [
+["الملوخية","Jute mallow"],
+["البامية","Okra"]
+],
+advice:"تحتاج النباتات إلى عناية أكبر بسبب الحرارة.",
+care:"وفري الظل المناسب للشتلات."
+},
+
+"يونيو": {
+plants: [
+["الملوخية","Jute mallow"],
+["اللوبيا","Cowpea"]
+],
+advice:"اختاري المحاصيل التي تتحمل ظروف الصيف.",
+care:"راقبي رطوبة التربة باستمرار."
+},
+
+"يوليو": {
+plants: [
+["الملوخية","Jute mallow"],
+["اللوبيا","Cowpea"]
+],
+advice:"يمكن اختيار محاصيل مناسبة للحرارة.",
+care:"استخدمي التظليل المناسب."
+},
+
+"أغسطس": {
+plants: [
+["الملوخية","Jute mallow"],
+["اللوبيا","Cowpea"]
+],
+advice:"جهزي التربة لموسم الزراعة القادم.",
+care:"احمي الشتلات من أشعة الشمس القوية."
+},
+
+"سبتمبر": {
+plants: [
+["الخيار","Cucumber"],
+["الكوسا","Zucchini"],
+["الجرجير","Arugula"]
+],
+advice:"ابدئي الاستعداد للموسم الزراعي المعتدل.",
+care:"جهزي التربة وأضيفي السماد العضوي."
+},
+
+"أكتوبر": {
+plants: [
+["الطماطم","Tomato"],
+["الفجل","Radish"],
+["الكزبرة","Coriander"],
+["الخس","Lettuce"]
+],
+advice:"بداية مناسبة لعدد من المحاصيل الشتوية.",
+care:"تابعي نمو الشتلات وانتظام الري."
+},
+
+"نوفمبر": {
+plants: [
+["الجزر","Carrot"],
+["الفجل","Radish"],
+["الجرجير","Arugula"],
+["الكزبرة","Coriander"]
+],
+advice:"شهر مناسب لكثير من الخضروات الشتوية.",
+care:"وفري التربة الجيدة والري المنتظم."
+},
+
+"ديسمبر": {
+plants: [
+["الطماطم","Tomato"],
+["الخس","Lettuce"],
+["الجزر","Carrot"],
+["الكزبرة","Coriander"]
+],
+advice:"استمري في زراعة المحاصيل الشتوية المناسبة.",
+care:"راقبي نمو النباتات وأزيلي الأعشاب الضارة."
+}
+
+};
+
+const months = document.getElementById("months");
+const details = document.getElementById("details");
+
+Object.keys(plantingData).forEach(month => {
+
+  const button = document.createElement("button");
+  button.textContent = month;
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".months button")
+      .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const data = plantingData[month];
+
+    details.innerHTML = `
+      <h2>🌿 نباتات شهر ${month}</h2>
+
+      <div class="plant-grid">
+        ${data.plants.map((plant,index) => `
+          <article class="plant-card">
+            <img
+              id="image-${index}"
+              alt="${plant[0]}"
+              loading="lazy"
+              src=""
+            >
+            <h3>${plant[0]}</h3>
+            <p class="image-status">جاري تحميل الصورة...</p>
+          </article>
+        `).join("")}
+      </div>
+
+      <div class="advice">
+        <h3>🌱 نصيحة زراعية</h3>
+        <p>${data.advice}</p>
+
+        <h3>💧 العناية بالنبات</h3>
+        <p>${data.care}</p>
+      </div>
+    `;
+
+    data.plants.forEach(async (plant,index) => {
+
+      const image = document.getElementById(`image-${index}`);
+      const status = image.nextElementSibling;
+
+      try {
+
+        const url =
+          "https://en.wikipedia.org/api/rest_v1/page/summary/"
+          + encodeURIComponent(plant[1]);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Image unavailable");
+        }
+
+        const result = await response.json();
+
+        if (result.thumbnail?.source) {
+
+          image.onload = () => {
+            status.textContent = "صورة النبات";
+          };
+
+          image.onerror = () => {
+            status.textContent = "تعذر عرض الصورة";
+          };
+
+          image.src = result.thumbnail.source;
+
+        } else {
+          status.textContent = "لا تتوفر صورة لهذا النبات";
+        }
+
+      } catch (error) {
+        status.textContent = "تعذر تحميل الصورة حاليًا";
+      }
+
+    });
+
+  });
+
+  months.appendChild(button);
+
+});
+
+</script>
+
+</body>
+</html>
